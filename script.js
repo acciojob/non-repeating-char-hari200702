@@ -1,18 +1,19 @@
-function firstNonRepeatedChar(str) {
- // Write your code here
-	if(str[0]!=str[1]){
-		console.log(0)
-		return
-	}
-	for(let i = 1; i<str.length-1;i++){
-		if(str[i]!=str[i-1] && str[i]!=str[i+1]){
-			console.log(i)
-			return
-		}
-	}
 
-	console.log("")
-	return
+function firstNonRepeatedChar(str) {
+    for (let i = 0; i < str.length; i++) {
+        let count = 0;
+
+        for (let j = 0; j < str.length; j++) {
+            if (str[i] === str[j]) {
+                count++;
+            }
+        }
+
+        if (count === 1) {
+            return str[i];
+        }
+    }
+
+    return null;
 }
-// const input = prompt("Enter a string");
-// alert(firstNonRepeatedChar(input)); 
+
